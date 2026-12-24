@@ -28,6 +28,80 @@
     for (const item of revealItems) item.classList.add('is-visible')
   }
 
+  // 标题逐字入场、印章落定与暖光呼吸由 anime.js 驱动（本地分发，无外部请求）。
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const hasAnime = typeof window.anime === 'function'
+
+  const splitTitleChars = (root) => {
+    const walk = (node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const fragment = document.createDocumentFragment()
+        for (const ch of Array.from(node.textContent)) {
+          if (ch.trim() === '') {
+            fragment.appendChild(document.createTextNode(ch))
+            continue
+          }
+          const span = document.createElement('span')
+          span.className = 'char'
+          span.textContent = ch
+          fragment.appendChild(span)
+        }
+        node.parentNode.replaceChild(fragment, node)
+      } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== 'BR') {
+        Array.from(node.childNodes).forEach(walk)
+      }
+    }
+    Array.from(root.childNodes).forEach(walk)
+    return Array.from(root.querySelectorAll('.char'))
+  }
+
+  if (hasAnime && !reduceMotion) {
+    const title = document.querySelector('.hero-copy h1')
+    if (title) {
+      const chars = splitTitleChars(title)
+      window.anime.set(chars, { opacity: 0, translateY: 26 })
+      window.anime
+        .timeline({ easing: 'easeOutExpo' })
+        .add({
+          targets: chars,
+          opacity: [0, 1],
+          translateY: [26, 0],
+          duration: 900,
+          delay: window.anime.stagger(34, { start: 140 }),
+        })
+        .add(
+          {
+            targets: '.hero-stamp',
+            opacity: [0, 1],
+            translateY: [12, 0],
+            rotate: [-4.5, -1.6],
+            duration: 800,
+          },
+          '-=640',
+        )
+        .add(
+          {
+            targets: '.hero-rule',
+            scaleX: [0, 1],
+            transformOrigin: ['left center', 'left center'],
+            duration: 900,
+            easing: 'easeOutQuart',
+          },
+          '-=720',
+        )
+    }
+    window.anime({
+      targets: '.hero-glow',
+      translateX: [0, 20],
+      translateY: [0, 10],
+      scale: [1, 1.04],
+      direction: 'alternate',
+      loop: true,
+      duration: 13000,
+      easing: 'easeInOutSine',
+    })
+  }
+
   const hashOf = (edition) => {
     const el = document.querySelector(`[data-live="${edition}.sha"]`)
     return el ? el.textContent.trim() : ''
