@@ -24,4 +24,6 @@ assets/favicon.svg    站点图标
 
 ## 更新内容
 
-版本号、下载链接与校验值随两版发布清单自动更新；若发布说明（功能、更新日志）有变化，请手动编辑 `index.html` 对应段落。
+以下位置会随两版发布清单自动同步：版本号（按钮、卡片、对照表、页脚印章、日志标题）、安装包文件名、大小、SHA-256、镜像与原始下载链接、`SHA256SUMS.txt` / `INSTALL-zh-CN.txt` 链接、发布页链接（`data-live` / `data-dl` 标记）。
+
+以下内容属于发布说明，发包后如需要请手动编辑 `index.html`：功能与版本亮点文案、更新日志正文与日期、`sitemap.xml` 的 `lastmod`、JSON-LD 里的 `softwareVersion`。另外 `robots.txt`、`sitemap.xml` 位于站点根目录。

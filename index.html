@@ -12,12 +12,48 @@
   <meta property="og:description" content="本地优先的多语言桌面 IDE：C、C++、Java、Python，内置完整工具链、LSP、GDB 调试与 AI 助手。原版与手绘玫瑰版，各自认真。">
   <meta property="og:url" content="https://wjywjy074017.github.io/craftc/">
   <meta property="og:image" content="https://wjywjy074017.github.io/craftc/assets/img/main-home.png">
+  <meta property="og:image:alt" content="CraftC Pro 语言首页截图">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/app-icon.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/app-icon.png">
   <link rel="stylesheet" href="assets/style.css">
   <script defer src="assets/site.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "CraftC",
+        "url": "https://wjywjy074017.github.io/craftc/",
+        "inLanguage": "zh-CN",
+        "description": "CraftC Pro 与 CraftC Pro 手绘版的产品主页：本地优先的 Windows 多语言桌面 IDE。"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "CraftC Pro",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "softwareVersion": "0.5.8",
+        "url": "https://wjywjy074017.github.io/craftc-pro/",
+        "downloadUrl": "https://github.com/wjywjy074017/craftc-pro/releases/download/v0.5.8/CraftC-Pro-0.5.8-Setup-x64.exe",
+        "license": "https://opensource.org/licenses/MIT",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "CraftC Pro 手绘版",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "softwareVersion": "0.5.3",
+        "url": "https://wjywjy074017.github.io/craftc-pro-handdrawn/",
+        "downloadUrl": "https://github.com/wjywjy074017/craftc-pro-handdrawn/releases/download/v0.5.3/CraftC-Pro-Handdrawn-0.5.3-Setup-x64.exe",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -77,7 +113,7 @@
           </figure>
           <div class="hero-stamp" aria-hidden="true">
             <span class="stamp-main">为 Windows 做的本地工坊</span>
-            <span class="stamp-sub">v0.5.8 / v0.5.3 · 2026</span>
+            <span class="stamp-sub">v<span data-live="main.version">0.5.8</span> / v<span data-live="rose.version">0.5.3</span> · 2026</span>
           </div>
         </div>
       </div>
@@ -327,7 +363,7 @@
             </dl>
             <p class="dl-links-row">
               <a data-edition="main" data-dl="sums" href="https://github.com/wjywjy074017/craftc-pro/releases/download/v0.5.8/SHA256SUMS.txt" target="_blank" rel="noreferrer">SHA256SUMS.txt</a>
-              <a href="https://github.com/wjywjy074017/craftc-pro/releases/download/v0.5.8/INSTALL-zh-CN.txt" target="_blank" rel="noreferrer">安装说明</a>
+              <a data-edition="main" data-dl="install" href="https://github.com/wjywjy074017/craftc-pro/releases/download/v0.5.8/INSTALL-zh-CN.txt" target="_blank" rel="noreferrer">安装说明</a>
               <a href="https://wjywjy074017.github.io/craftc-pro/" target="_blank" rel="noreferrer">下载页 <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/wjywjy074017/craftc-pro/releases" target="_blank" rel="noreferrer">全部版本 <span aria-hidden="true">↗</span></a>
             </p>
@@ -356,7 +392,7 @@
             </dl>
             <p class="dl-links-row">
               <a data-edition="rose" data-dl="sums" href="https://github.com/wjywjy074017/craftc-pro-handdrawn/releases/download/v0.5.3/SHA256SUMS.txt" target="_blank" rel="noreferrer">SHA256SUMS.txt</a>
-              <a href="https://github.com/wjywjy074017/craftc-pro-handdrawn/releases/download/v0.5.3/INSTALL-zh-CN.txt" target="_blank" rel="noreferrer">安装说明</a>
+              <a data-edition="rose" data-dl="install" href="https://github.com/wjywjy074017/craftc-pro-handdrawn/releases/download/v0.5.3/INSTALL-zh-CN.txt" target="_blank" rel="noreferrer">安装说明</a>
               <a href="https://wjywjy074017.github.io/craftc-pro-handdrawn/" target="_blank" rel="noreferrer">下载页 <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/wjywjy074017/craftc-pro-handdrawn/releases" target="_blank" rel="noreferrer">全部版本 <span aria-hidden="true">↗</span></a>
             </p>
@@ -370,11 +406,11 @@
           </div>
           <div class="note">
             <span class="note-num">ii</span>
-            <p><strong>安装需要一点耐心。</strong>内置运行时约 1.1 GB、上万个文件，安装通常需要几分钟。应用内更新时会出现进度窗口，期间请勿重新打开程序。</p>
+            <p><strong>安装需要一点耐心。</strong>内置运行时约 1.1 GB、上万个文件，安装可能需要十几分钟到半小时以上（取决于磁盘与杀毒软件速度）。应用内更新时会出现进度窗口，只要进度条还在滚动就请勿关闭窗口或重新打开程序。</p>
           </div>
           <div class="note">
             <span class="note-num">iii</span>
-            <p><strong>先核对再运行。</strong>安装包使用本地开发证书签名，首次运行可能出现 SmartScreen 提示。可在 PowerShell 中执行 <code>Get-FileHash -Algorithm SHA256 .\CraftC-Pro-0.5.8-Setup-x64.exe</code> 对照上方校验值。</p>
+            <p><strong>先核对再运行。</strong>安装包使用本地开发证书签名，首次运行可能出现 SmartScreen 提示。可在 PowerShell 中执行 <code>Get-FileHash -Algorithm SHA256 .\<span data-live="main.file">CraftC-Pro-0.5.8-Setup-x64.exe</span></code> 对照上方校验值（手绘版请换成对应文件名）。</p>
           </div>
         </div>
       </div>
@@ -406,7 +442,7 @@
             </ul>
             <footer class="log-foot">
               <a href="https://github.com/wjywjy074017/craftc-pro/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">完整更新记录 <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/wjywjy074017/craftc-pro/releases/tag/v0.5.8" target="_blank" rel="noreferrer">v0.5.8 发布页 <span aria-hidden="true">↗</span></a>
+              <a data-edition="main" data-dl="release" href="https://github.com/wjywjy074017/craftc-pro/releases/tag/v0.5.8" target="_blank" rel="noreferrer"><span data-live="main.version">v0.5.8</span> 发布页 <span aria-hidden="true">↗</span></a>
             </footer>
           </article>
 
@@ -426,7 +462,7 @@
             </ul>
             <footer class="log-foot">
               <a href="https://github.com/wjywjy074017/craftc-pro-handdrawn/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">完整更新记录 <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/wjywjy074017/craftc-pro-handdrawn/releases/tag/v0.5.3" target="_blank" rel="noreferrer">v0.5.3 发布页 <span aria-hidden="true">↗</span></a>
+              <a data-edition="rose" data-dl="release" href="https://github.com/wjywjy074017/craftc-pro-handdrawn/releases/tag/v0.5.3" target="_blank" rel="noreferrer"><span data-live="rose.version">v0.5.3</span> 发布页 <span aria-hidden="true">↗</span></a>
             </footer>
           </article>
         </div>

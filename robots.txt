@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wjywjy074017.github.io/craftc/sitemap.xml

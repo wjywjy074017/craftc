@@ -94,10 +94,26 @@
       const urls = Array.isArray(installer.urls) ? installer.urls.filter((u) => typeof u === 'string') : []
       const mirrors = urls.filter((u) => !isGitHub(u))
       const direct = urls.find(isGitHub)
-      if (mirrors[0]) link('mirror-0')?.setAttribute('href', mirrors[0])
-      if (mirrors[1]) link('mirror-1')?.setAttribute('href', mirrors[1])
-      if (mirrors[2]) link('mirror-2')?.setAttribute('href', mirrors[2])
       if (direct) link('direct')?.setAttribute('href', direct)
+      const releaseBase = direct ? direct.slice(0, direct.lastIndexOf('/')) : ''
+      if (releaseBase) {
+        link('install')?.setAttribute('href', `${releaseBase}/INSTALL-zh-CN.txt`)
+      }
+      if (typeof manifest.githubUrl === 'string' && isGitHub(manifest.githubUrl)) {
+        link('release')?.setAttribute('href', manifest.githubUrl)
+      }
+      for (let index = 0; index < 3; index += 1) {
+        const el = link(`mirror-${index}`)
+        if (!el) continue
+        if (mirrors[index]) {
+          el.setAttribute('href', mirrors[index])
+        } else if (index === 0 && direct) {
+          el.setAttribute('href', direct)
+        } else if (index > 0) {
+          // 清单里的镜像少于静态页面内置的数量时，隐藏多余线路，避免指向旧版本。
+          el.hidden = true
+        }
+      }
 
       const sums = Array.isArray(manifest.checksums?.urls)
         ? manifest.checksums.urls.filter((u) => typeof u === 'string')

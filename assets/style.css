@@ -9,7 +9,7 @@
   --ink: #1b1917;
   --ink-2: #39352f;
   --muted: #6c665c;
-  --faint: #938b7d;
+  --faint: #756d60;
   --line: rgba(27, 25, 23, 0.12);
   --line-strong: rgba(27, 25, 23, 0.24);
 
@@ -19,7 +19,7 @@
   --rose: #a2616a;
   --rose-deep: #8b4f58;
   --rose-soft: #f1e3df;
-  --amber: #b0834f;
+  --amber: #8f6535;
 
   --serif: "STFangsong", "FangSong", "Songti SC", "STSong", "Noto Serif CJK SC",
     "Source Han Serif SC", "SimSun", Georgia, "Times New Roman", serif;
@@ -194,14 +194,14 @@ figure {
 }
 
 .btn-rose {
-  background: var(--rose);
-  border-color: var(--rose);
+  background: var(--rose-deep);
+  border-color: var(--rose-deep);
   color: #fbf5f2;
 }
 
 .btn-rose:hover {
-  background: var(--rose-deep);
-  border-color: var(--rose-deep);
+  background: #7a444d;
+  border-color: #7a444d;
 }
 
 .btn-sm {
@@ -565,6 +565,7 @@ figure {
 .section {
   position: relative;
   padding: clamp(76px, 9vw, 128px) 0;
+  scroll-margin-top: 76px;
 }
 
 .section-alt {
@@ -844,6 +845,9 @@ figure {
 .frame img {
   display: block;
   width: 100%;
+  aspect-ratio: 2.043;
+  object-fit: cover;
+  object-position: top center;
   border-radius: 11px;
 }
 
@@ -1442,8 +1446,40 @@ figure {
 }
 
 @media (max-width: 880px) {
+  .header-inner {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 0;
+    padding-top: 8px;
+  }
+
+  .brand,
+  .header-actions {
+    min-height: 44px;
+  }
+
   .nav {
+    order: 3;
+    flex: 1 0 100%;
+    gap: 22px;
+    overflow-x: auto;
+    padding: 2px 0 10px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav::-webkit-scrollbar {
     display: none;
+  }
+
+  .nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+
+  .section {
+    scroll-margin-top: 112px;
   }
 
   .edition-grid,
@@ -1464,10 +1500,6 @@ figure {
 
   .span-4 {
     grid-column: span 12;
-  }
-
-  .header-inner {
-    height: 60px;
   }
 
   .brand-tag {
