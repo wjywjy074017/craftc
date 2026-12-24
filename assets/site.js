@@ -1,0 +1,114 @@
+(() => {
+  document.documentElement.classList.add('js')
+
+  const header = document.querySelector('.site-header')
+  const onScroll = () => {
+    if (header) header.classList.toggle('scrolled', window.scrollY > 8)
+  }
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+
+  const year = document.getElementById('year')
+  if (year) year.textContent = String(new Date().getFullYear())
+
+  const revealItems = Array.from(document.querySelectorAll('[data-reveal]'))
+  if ('IntersectionObserver' in window && revealItems.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.06 },
+    )
+    for (const item of revealItems) observer.observe(item)
+  } else {
+    for (const item of revealItems) item.classList.add('is-visible')
+  }
+
+  const hashOf = (edition) => {
+    const el = document.querySelector(`[data-live="${edition}.sha"]`)
+    return el ? el.textContent.trim() : ''
+  }
+
+  document.addEventListener('click', async (event) => {
+    const button = event.target.closest('button[data-copy]')
+    if (!button) return
+    const text = hashOf(button.dataset.copy)
+    if (!text) return
+    const label = button.textContent
+    try {
+      await navigator.clipboard.writeText(text)
+      button.textContent = '已复制'
+      button.classList.add('copied')
+      window.setTimeout(() => {
+        button.textContent = label
+        button.classList.remove('copied')
+      }, 1600)
+    } catch {
+      button.textContent = '请手动复制'
+      window.setTimeout(() => {
+        button.textContent = label
+      }, 1600)
+    }
+  })
+
+  // 同一 GitHub Pages 源下自动读取两版的最新更新清单，保持版本号、校验值与下载链接同步。
+  // 离线或直接打开本地文件时请求失败，页面保留内置的静态内容。
+  const EDITION_ENDPOINTS = {
+    main: 'https://wjywjy074017.github.io/craftc-pro',
+    rose: 'https://wjywjy074017.github.io/craftc-pro-handdrawn',
+  }
+
+  const formatSize = (bytes) => `${(bytes / 1048576).toFixed(1)} MB`
+  const isGitHub = (url) => /^https:\/\/github\.com\//i.test(url)
+
+  async function hydrateEdition(edition) {
+    try {
+      const endpoint = EDITION_ENDPOINTS[edition]
+      const response = await fetch(`${endpoint}/updates/latest.json?t=${Date.now()}`, {
+        cache: 'no-store',
+      })
+      if (!response.ok) return
+      const manifest = await response.json()
+      const installer = manifest && manifest.installer
+      if (!installer) return
+      const version = String(manifest.version || '').replace(/^v/iu, '')
+      if (!version) return
+
+      const setAll = (field, value) => {
+        for (const el of document.querySelectorAll(`[data-live="${edition}.${field}"]`)) {
+          el.textContent = value
+        }
+      }
+      setAll('version', version)
+      if (installer.name) setAll('file', installer.name)
+      const sha = String(installer.sha256 || '').toLowerCase()
+      if (/^[a-f0-9]{64}$/u.test(sha)) setAll('sha', sha)
+      if (Number(installer.size) > 0) setAll('size', formatSize(Number(installer.size)))
+
+      const link = (name) =>
+        document.querySelector(`[data-edition="${edition}"][data-dl="${name}"]`)
+      const urls = Array.isArray(installer.urls) ? installer.urls.filter((u) => typeof u === 'string') : []
+      const mirrors = urls.filter((u) => !isGitHub(u))
+      const direct = urls.find(isGitHub)
+      if (mirrors[0]) link('mirror-0')?.setAttribute('href', mirrors[0])
+      if (mirrors[1]) link('mirror-1')?.setAttribute('href', mirrors[1])
+      if (mirrors[2]) link('mirror-2')?.setAttribute('href', mirrors[2])
+      if (direct) link('direct')?.setAttribute('href', direct)
+
+      const sums = Array.isArray(manifest.checksums?.urls)
+        ? manifest.checksums.urls.filter((u) => typeof u === 'string')
+        : []
+      const sumsUrl = sums.find(isGitHub) || sums[0]
+      if (sumsUrl) link('sums')?.setAttribute('href', sumsUrl)
+    } catch {
+      // 保留页面内置的版本信息。
+    }
+  }
+
+  hydrateEdition('main')
+  hydrateEdition('rose')
+})()
