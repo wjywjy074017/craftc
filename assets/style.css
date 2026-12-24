@@ -253,6 +253,28 @@ figure {
   box-shadow: 0 12px 32px -28px rgba(50, 38, 24, 0.5);
 }
 
+.site-header.is-navigating {
+  border-bottom-color: var(--line);
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--main), var(--amber), var(--rose));
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease);
+}
+
+.site-header.is-navigating .scroll-progress {
+  opacity: 0.9;
+}
+
 .header-inner {
   display: flex;
   align-items: center;
@@ -323,9 +345,14 @@ figure {
   color: var(--ink);
 }
 
-.nav a:hover::after {
+.nav a:hover::after,
+.nav a.is-active::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+.nav a.is-active {
+  color: var(--ink);
 }
 
 .header-actions {

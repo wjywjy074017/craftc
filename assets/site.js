@@ -129,6 +129,166 @@
     }
   })
 
+  // ---------- 页内导航：缓动滚动、顶部进度线、导航高亮 ----------
+  const siteHeader = document.querySelector('.site-header')
+  const progressEl = document.querySelector('.scroll-progress')
+  const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'))
+  const navTargets = new Map(
+    navLinks.map((link) => [link.getAttribute('href').slice(1), link]),
+  )
+  const pageSections = Array.from(document.querySelectorAll('main section[id]'))
+  const NAV_SECTION_MAP = {
+    editions: 'editions',
+    features: 'features',
+    gallery: 'gallery',
+    compare: '',
+    download: 'download',
+    changelog: 'changelog',
+  }
+  let scrollAnim = null
+  let activeNavId = null
+
+  const setActiveNav = (id) => {
+    if (id === activeNavId) return
+    activeNavId = id
+    for (const [targetId, link] of navTargets) {
+      link.classList.toggle('is-active', targetId === id)
+    }
+    const active = id ? navTargets.get(id) : null
+    const nav = active && active.parentElement
+    if (active && nav && nav.scrollWidth > nav.clientWidth + 4) {
+      const left = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2
+      if (typeof nav.scrollTo === 'function') {
+        nav.scrollTo({ left: Math.max(0, left), behavior: prefersReduced ? 'auto' : 'smooth' })
+      }
+    }
+  }
+
+  const targetTopFor = (hash) => {
+    if (hash === 'top') return 0
+    const target = document.getElementById(hash)
+    if (!target) return null
+    const headerHeight = siteHeader ? siteHeader.getBoundingClientRect().height : 0
+    return Math.max(
+      0,
+      Math.round(target.getBoundingClientRect().top + window.scrollY - headerHeight - 14),
+    )
+  }
+
+  const endNavigation = () => {
+    scrollAnim = null
+    if (siteHeader) siteHeader.classList.remove('is-navigating')
+    if (progressEl) progressEl.style.transform = 'scaleX(0)'
+  }
+
+  const stopNavigation = () => {
+    if (scrollAnim) {
+      try {
+        scrollAnim.pause()
+      } catch {
+        // 忽略：动画已结束。
+      }
+    }
+    endNavigation()
+  }
+
+  const scrollToHash = (hash, options = {}) => {
+    const top = targetTopFor(hash)
+    if (top === null) return false
+    const { updateHash = true } = options
+    const start = window.scrollY
+    const distance = top - start
+    setActiveNav(navTargets.has(hash) ? hash : '')
+    if (Math.abs(distance) < 2) {
+      window.scrollTo(0, top)
+      if (updateHash) window.history.pushState(null, '', `#${hash}`)
+      return true
+    }
+    stopNavigation()
+    if (siteHeader) siteHeader.classList.add('is-navigating')
+    const duration = Math.min(1150, Math.max(520, Math.abs(distance) * 0.52))
+    if (hasAnime) {
+      const state = { y: start }
+      scrollAnim = window.anime({
+        targets: state,
+        y: { value: top, duration, easing: 'easeInOutQuart' },
+        update: () => {
+          window.scrollTo(0, state.y)
+          if (progressEl) {
+            progressEl.style.transform = `scaleX(${Math.min(1, Math.abs(state.y - start) / Math.abs(distance))})`
+          }
+        },
+        complete: () => {
+          window.scrollTo(0, top)
+          endNavigation()
+          if (updateHash) window.history.pushState(null, '', `#${hash}`)
+          const finalId = navTargets.has(hash) ? hash : ''
+          activeNavId = null
+          setActiveNav(finalId)
+        },
+      })
+    } else {
+      window.scrollTo({ top, behavior: prefersReduced ? 'auto' : 'smooth' })
+      endNavigation()
+      if (updateHash) window.history.pushState(null, '', `#${hash}`)
+    }
+    return true
+  }
+
+  document.addEventListener('click', (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return
+    }
+    const link = event.target.closest('a[href^="#"]')
+    if (!link || link.classList.contains('skip-link')) return
+    const hash = link.getAttribute('href').slice(1)
+    if (!hash) return
+    if (scrollToHash(hash)) event.preventDefault()
+  })
+
+  const cancelKeys = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']
+  const interruptNavigation = (event) => {
+    if (event && event.type === 'keydown' && !cancelKeys.includes(event.key)) return
+    if (!scrollAnim) return
+    stopNavigation()
+    activeNavId = null
+    updateScrollSpy()
+  }
+  window.addEventListener('wheel', interruptNavigation, { passive: true })
+  window.addEventListener('touchstart', interruptNavigation, { passive: true })
+  window.addEventListener('keydown', interruptNavigation)
+
+  let spyTicking = false
+  const updateScrollSpy = () => {
+    if (spyTicking) return
+    spyTicking = true
+    window.requestAnimationFrame(() => {
+      spyTicking = false
+      if (scrollAnim) return
+      const headerHeight = siteHeader ? siteHeader.getBoundingClientRect().height : 0
+      const line = window.scrollY + headerHeight + 150
+      let current = ''
+      for (const section of pageSections) {
+        if (section.getBoundingClientRect().top + window.scrollY <= line) current = section.id
+      }
+      if (window.scrollY < 240) current = ''
+      const mapped = Object.prototype.hasOwnProperty.call(NAV_SECTION_MAP, current)
+        ? NAV_SECTION_MAP[current]
+        : current
+      setActiveNav(navTargets.has(mapped) ? mapped : '')
+    })
+  }
+  window.addEventListener('scroll', updateScrollSpy, { passive: true })
+  window.addEventListener('hashchange', () => updateScrollSpy())
+  updateScrollSpy()
+
   // 同一 GitHub Pages 源下自动读取两版的最新更新清单，保持版本号、校验值与下载链接同步。
   // 离线或直接打开本地文件时请求失败，页面保留内置的静态内容。
   const EDITION_ENDPOINTS = {

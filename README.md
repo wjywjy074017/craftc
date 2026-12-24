@@ -20,6 +20,7 @@ assets/favicon.svg    站点图标
 - 底色取自暖纸 `#f3f1ec` 与墨色 `#1b1917`，辅以低饱和的松绿（原版）与豆沙玫瑰（手绘版）。
 - 标题使用系统仿宋 / 宋体衬线字栈，正文为系统无衬线字体；不加载任何外部字体、脚本或图片，国内网络可直接访问。
 - 动效克制：仅在首屏使用 anime.js 做标题逐字上浮、印章落定、细分隔线生长与暖光缓慢呼吸；滚动时各标题的笔触下划线用 CSS 绘制。全部动效遵循 `prefers-reduced-motion`。
+- 页内导航（顶部导航、页脚、Hero 与下载按钮中的 `#` 链接）：点击后由 anime.js 以 `easeInOutQuart` 缓动滚动到目标位置（已扣除吸顶导航高度，移动端两行导航自动适配），导航顶边出现一条松绿到豆沙玫瑰的细进度线，导航项高亮随滚动联动（可横向滚动时自动居中）；滚轮 / 触摸 / 方向键可随时打断，地址栏 hash 在到达后更新。跳过链接保持原生跳转。
 - 页面内置的版本、大小、SHA-256 与下载链接在 GitHub Pages 上会自动向以下两份清单校准：
   - <https://wjywjy074017.github.io/craftc-pro/updates/latest.json>
   - <https://wjywjy074017.github.io/craftc-pro-handdrawn/updates/latest.json>
