@@ -1953,3 +1953,43 @@ body {
   right: 6px;
   bottom: -10px;
 }
+
+/* ---- Six-edition layout additions (原版 + 手绘版 + 四款专属版) ---- */
+.edition-group-title {
+  margin: 42px 0 20px;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 600;
+  color: var(--ink-2);
+  letter-spacing: 0.01em;
+}
+
+.edition-group-title:first-of-type {
+  margin-top: 0;
+}
+
+.edition-rose::before {
+  background: radial-gradient(circle, rgba(162, 97, 106, 0.18) 0%, rgba(162, 97, 106, 0) 68%);
+}
+
+.family-list .tone-main { border-left: 3px solid var(--main); }
+.family-list .tone-rose { border-left: 3px solid var(--rose); }
+
+.family-list .version-pill-rose {
+  border-color: rgba(162, 97, 106, 0.32);
+  background: var(--rose-soft);
+  color: var(--rose-deep);
+}
+
+.edition-actions .btn-primary,
+.edition-actions .btn-rose {
+  align-self: flex-start;
+}
+
+.log-grid {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+@media (max-width: 640px) {
+  .edition-group-title { margin-top: 32px; }
+}

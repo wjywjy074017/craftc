@@ -289,9 +289,11 @@
   window.addEventListener('hashchange', () => updateScrollSpy())
   updateScrollSpy()
 
-  // 同一 GitHub Pages 源下自动读取四款专属版的最新更新清单，保持版本号、校验值与下载链接同步。
-  // 离线或直接打开本地文件时请求失败，页面保留内置的静态内容。
+  // 同一 GitHub Pages 源下自动读取六个版本（原版、手绘版、四款专属版）的最新更新清单，
+  // 保持版本号、校验值与下载链接同步。离线或直接打开本地文件时保留页面内置的静态内容。
   const EDITION_ENDPOINTS = {
+    main: 'https://wjywjy074017.github.io/craftc-pro',
+    rose: 'https://wjywjy074017.github.io/craftc-pro-handdrawn',
     c: 'https://wjywjy074017.github.io/craftc-c',
     cpp: 'https://wjywjy074017.github.io/craftc-cpp',
     java: 'https://wjywjy074017.github.io/craftc-java',
