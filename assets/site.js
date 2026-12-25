@@ -138,7 +138,7 @@
   )
   const pageSections = Array.from(document.querySelectorAll('main section[id]'))
   const NAV_SECTION_MAP = {
-    editions: 'editions',
+    editions: 'editions-dedicated',
     features: 'features',
     gallery: 'gallery',
     compare: '',

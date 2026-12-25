@@ -90,9 +90,9 @@
         "name": "CraftC Python",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Windows 10, Windows 11",
-        "softwareVersion": "0.5.8",
+        "softwareVersion": "0.5.9",
         "url": "https://wjywjy074017.github.io/craftc-python/",
-        "downloadUrl": "https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.8/CraftC-Python-0.5.8-Setup-x64.exe",
+        "downloadUrl": "https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.9/CraftC-Python-0.5.9-Setup-x64.exe",
         "license": "https://opensource.org/licenses/MIT",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
       }
@@ -111,7 +111,8 @@
         <span class="brand-tag">PRO · ROSE · C · C++ · JAVA · PYTHON</span>
       </a>
       <nav class="nav" aria-label="页面导航">
-        <a href="#editions">六个版本</a>
+        <a href="#classic">原版 · 手绘版</a>
+        <a href="#editions-dedicated">四款专属版</a>
         <a href="#features">功能</a>
         <a href="#gallery">界面</a>
         <a href="#download">下载</a>
@@ -136,8 +137,9 @@
           <h1 id="hero-title">四款专属版，<br><em>也留完整版。</em></h1>
           <p class="lede">CraftC 把最新的 CraftC Pro 功能拆成四款专属桌面 IDE：C、C++、Java、Python 各一款，只服务自己的语言；同时保留完整多语言版 CraftC Pro 与手绘玫瑰版。六个版本都内置工具链、完整保留 AI 助手，并都有设置功能（外观主题、AI 服务、运行时路径、软件更新）。</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#download">选择版本下载 <span class="ver">v0.5.8</span></a>
-            <a class="btn btn-outline" href="#editions">先看六个版本</a>
+            <a class="btn btn-primary" href="#download" data-edition="main">下载原版 <span class="ver" data-live="main.version">0.5.8</span></a>
+            <a class="btn btn-rose" href="#download" data-edition="rose">下载手绘版 <span class="ver" data-live="rose.version">0.5.3</span></a>
+            <a class="btn btn-outline" href="#editions-dedicated">下载四款专属版</a>
           </div>
           <dl class="hero-facts">
             <div><dt>六个版本</dt><dd>专属版 4 款 + 原版 + 手绘版</dd></div>
@@ -180,8 +182,8 @@
               </li>
               <li class="tone-python">
                 <img src="assets/img/python.png" alt="" width="44" height="44">
-                <div><strong>CraftC Python</strong><small>Python 3.12 · 持久 REPL · Pyright</small></div>
-                <span class="version-pill" data-live="python.version">0.5.8</span>
+                <div><strong>CraftC Python</strong><small>Python 3.12 · turtle/tkinter · REPL · Pyright</small></div>
+                <span class="version-pill" data-live="python.version">0.5.9</span>
               </li>
             </ul>
             <p class="family-foot">六个版本各自独立名称、目录、图标与更新通道，可以同时安装，互不打扰。</p>
@@ -199,6 +201,40 @@
       </div>
     </section>
 
+    <!-- 01.5 · Version map: 原版与手绘版的位置说明 -->
+    <section class="section version-map-section" aria-labelledby="map-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="kicker">六个版本在哪里</p>
+          <h2 id="map-title">原版与手绘版，<em>放在最前面。</em></h2>
+          <p class="section-lede">页面顶部导航、首屏按钮与下面第一组内容都是原版和手绘版；四款专属版排在其后。六个版本都在本页提供下载与校验，也都有独立的仓库与发布页。</p>
+        </header>
+        <div class="version-map">
+          <article class="vm-item vm-main" data-reveal>
+            <span class="vm-num">01</span>
+            <h3>原版 · CraftC Pro <span class="version-pill" data-live="main.version">0.5.8</span></h3>
+            <p>四语言完整工作台：C、C++、Java、Python 共用一个应用，内置全部工具链、AI 助手与设置。新版源码采用低饱和 Claude 风格。</p>
+            <p class="vm-where">位置：顶部导航「原版 · 手绘版」· 首屏「下载原版」· 版本区「经典完整版」第一张 · 下载区「完整多语言版」第一张</p>
+            <p class="vm-links"><a href="#classic">跳到版本介绍 ↓</a><a href="#download" data-edition="main">下载原版 ↓</a></p>
+          </article>
+          <article class="vm-item vm-rose" data-reveal>
+            <span class="vm-num">02</span>
+            <h3>手绘版 · CraftC Pro 手绘版 <span class="version-pill version-pill-rose" data-live="rose.version">0.5.3</span></h3>
+            <p>手绘玫瑰主题的四语言完整版：米白纸面、豆沙粉与鼠尾草绿；内置 Python turtle / tkinter 与 Tcl/Tk 运行时，Python 全动作 AI 支持。</p>
+            <p class="vm-where">位置：顶部导航「原版 · 手绘版」· 首屏「下载手绘版」· 版本区「经典完整版」第二张 · 下载区「完整多语言版」第二张</p>
+            <p class="vm-links"><a href="#classic">跳到版本介绍 ↓</a><a href="#download" data-edition="rose">下载手绘版 ↓</a></p>
+          </article>
+          <article class="vm-item vm-dedicated" data-reveal>
+            <span class="vm-num">03</span>
+            <h3>四款专属版 · C / C++ / Java / Python</h3>
+            <p>各只服务一门语言的专属工作台，运行时按语言裁剪，AI 规则按语言定制。其中 CraftC Python 包含手绘版同级的 Python 能力（turtle / tkinter、全动作 AI、运行时报错一键修复）。</p>
+            <p class="vm-where">位置：顶部导航「四款专属版」· 版本区第二组「四款专属版」· 下载区第二组「四款专属版」</p>
+            <p class="vm-links"><a href="#editions-dedicated">跳到专属版介绍 ↓</a><a href="#download-dedicated">下载专属版 ↓</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- 02 · Editions -->
     <section class="section" id="editions" aria-labelledby="editions-title">
       <div class="wrap">
@@ -208,7 +244,7 @@
           <p class="section-lede">四款专属版各自只服务一门语言；原版与手绘版保留完整多语言工作台。六个版本都内置运行时、都有 AI 助手，也都有完整的设置功能（外观主题、AI 服务、运行时路径与软件更新）。</p>
         </header>
 
-        <h3 class="edition-group-title" data-reveal>经典完整版 · 四门语言一张工作台</h3>
+        <h3 class="edition-group-title" id="classic" data-reveal>经典完整版 · 四门语言一张工作台</h3>
         <div class="edition-grid">
           <article class="edition edition-main" data-reveal>
             <div class="edition-top">
@@ -259,7 +295,7 @@
           </article>
         </div>
 
-        <h3 class="edition-group-title" data-reveal>四款专属版 · 一门语言一个专属工作台</h3>
+        <h3 class="edition-group-title" id="editions-dedicated" data-reveal>四款专属版 · 一门语言一个专属工作台</h3>
         <div class="edition-grid edition-grid-4">
           <article class="edition edition-c" data-reveal>
             <div class="edition-top">
@@ -337,14 +373,15 @@
                 <p class="edition-label">专属版 04 · Python</p>
                 <h3>CraftC Python</h3>
               </div>
-              <span class="version-pill" data-live="python.version">0.5.8</span>
+              <span class="version-pill" data-live="python.version">0.5.9</span>
             </div>
-            <p class="edition-desc">面向脚本、自动化与 AI 原型的专属工作台：CPython 3.12、持久交互式 REPL、Pyright 类型检查，以及遵守 PEP 8 的 AI 助手。</p>
+            <p class="edition-desc">面向脚本、自动化、AI 原型与绘图练习的专属工作台：内置 CPython 3.12（含 turtle / tkinter 与 Tcl/Tk 运行时）、持久交互式 REPL、Pyright 类型检查，以及遵守 PEP 8 的 AI 助手；包含手绘版同级的 Python 能力。</p>
             <ul class="ticks">
-              <li>内置 CPython 3.12.10，<code>main.py</code> 模板直接运行</li>
+              <li>内置 CPython 3.12.10，含 <code>turtle</code> / <code>tkinter</code> 与 Tcl/Tk 运行时，直接 <code>import turtle</code> 绘图</li>
               <li>持久交互式 REPL 与 ConPTY 终端，支持中文输入</li>
               <li>Pyright 1.1.414 补全、类型检查与诊断</li>
-              <li>保留 AI 助手：全部动作，含运行时报错一键修复</li>
+              <li>保留 AI 助手：全部动作，AI 提示词声明 turtle / tkinter，运行时报错一键修复</li>
+              <li>合入手绘版 0.5.2 的 Python 增强：三引号文档字符串不再被静态检查误判</li>
             </ul>
             <div class="edition-actions">
               <a class="btn btn-python" href="#download" data-edition="python">获取 CraftC Python</a>
@@ -388,8 +425,8 @@
           </li>
           <li class="feature" data-reveal>
             <span class="f-num">05</span>
-            <h3>终端与 Python REPL</h3>
-            <p>基于 Windows ConPTY 的交互终端，支持中文输入、Ctrl+C 与 ANSI 原始输出；Python 专属版、原版与手绘版均提供持久 REPL，边写边试。</p>
+            <h3>终端与 Python REPL（含 turtle / tkinter）</h3>
+            <p>基于 Windows ConPTY 的交互终端，支持中文输入、Ctrl+C 与 ANSI 原始输出；Python 专属版、原版与手绘版均提供持久 REPL，边写边试。CraftC Python 与手绘版同样内置 <code>turtle</code> / <code>tkinter</code> 与 Tcl/Tk 运行时，并支持 Python 运行时报错一键修复。</p>
           </li>
           <li class="feature" data-reveal>
             <span class="f-num">06</span>
@@ -532,7 +569,7 @@
                 <td>v<span data-live="c.version">0.5.8</span></td>
                 <td>v<span data-live="cpp.version">0.5.8</span></td>
                 <td>v<span data-live="java.version">0.5.8</span></td>
-                <td>v<span data-live="python.version">0.5.8</span></td>
+                <td>v<span data-live="python.version">0.5.9</span></td>
               </tr>
               <tr>
                 <th scope="row">编译器 / 运行时</th>
@@ -645,7 +682,7 @@
           </article>
         </div>
 
-        <h3 class="edition-group-title" data-reveal>四款专属版 · 只带对应语言运行时</h3>
+        <h3 class="edition-group-title" id="download-dedicated" data-reveal>四款专属版 · 只带对应语言运行时</h3>
         <div class="download-grid download-grid-4">
           <article class="dl-card dl-c" data-reveal>
             <div class="dl-head">
@@ -739,25 +776,25 @@
               <img src="assets/img/python.png" alt="" width="44" height="44">
               <div class="dl-title">
                 <p class="edition-label">专属版 · CraftC Python</p>
-                <h3 data-live="python.file">CraftC-Python-0.5.8-Setup-x64.exe</h3>
+                <h3 data-live="python.file">CraftC-Python-0.5.9-Setup-x64.exe</h3>
               </div>
-              <span class="version-pill version-pill-python" data-live="python.version">0.5.8</span>
+              <span class="version-pill version-pill-python" data-live="python.version">0.5.9</span>
             </div>
             <div class="dl-actions">
-              <a class="btn btn-python btn-block" data-edition="python" data-dl="mirror-0" href="https://gh-proxy.org/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.8/CraftC-Python-0.5.8-Setup-x64.exe" target="_blank" rel="noreferrer">推荐镜像下载 · gh-proxy.org <span aria-hidden="true">↓</span></a>
+              <a class="btn btn-python btn-block" data-edition="python" data-dl="mirror-0" href="https://gh-proxy.org/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.9/CraftC-Python-0.5.9-Setup-x64.exe" target="_blank" rel="noreferrer">推荐镜像下载 · gh-proxy.org <span aria-hidden="true">↓</span></a>
               <div class="dl-mirrors">
-                <a data-edition="python" data-dl="mirror-1" href="https://ghfile.geekertao.top/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.8/CraftC-Python-0.5.8-Setup-x64.exe" target="_blank" rel="noreferrer">ghfile.geekertao.top</a>
-                <a data-edition="python" data-dl="mirror-2" href="https://gh-proxy.com/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.8/CraftC-Python-0.5.8-Setup-x64.exe" target="_blank" rel="noreferrer">gh-proxy.com</a>
-                <a data-edition="python" data-dl="direct" href="https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.8/CraftC-Python-0.5.8-Setup-x64.exe" target="_blank" rel="noreferrer">GitHub 原始链接（需代理）</a>
+                <a data-edition="python" data-dl="mirror-1" href="https://ghfile.geekertao.top/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.9/CraftC-Python-0.5.9-Setup-x64.exe" target="_blank" rel="noreferrer">ghfile.geekertao.top</a>
+                <a data-edition="python" data-dl="mirror-2" href="https://gh-proxy.com/https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.9/CraftC-Python-0.5.9-Setup-x64.exe" target="_blank" rel="noreferrer">gh-proxy.com</a>
+                <a data-edition="python" data-dl="direct" href="https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.9/CraftC-Python-0.5.9-Setup-x64.exe" target="_blank" rel="noreferrer">GitHub 原始链接（需代理）</a>
               </div>
             </div>
             <dl class="dl-meta">
-              <div><dt>大小</dt><dd data-live="python.size">104.9 MB</dd></div>
-              <div class="dl-meta-hash"><dt>SHA-256</dt><dd><code class="hash" data-live="python.sha">175fa15742a7a964ed9d6bcc733e8e1f30dfb88000fb4da27deff1734b4a7aef</code><button class="copy" type="button" data-copy="python" aria-label="复制 CraftC Python 安装包的 SHA-256">复制</button></dd></div>
+              <div><dt>大小</dt><dd data-live="python.size">107.5 MB</dd></div>
+              <div class="dl-meta-hash"><dt>SHA-256</dt><dd><code class="hash" data-live="python.sha">4e6196947eb0f87ff945810b138906ebd9d2ed3b079e324e07b05fb367530867</code><button class="copy" type="button" data-copy="python" aria-label="复制 CraftC Python 安装包的 SHA-256">复制</button></dd></div>
             </dl>
             <p class="dl-links-row">
-              <a data-edition="python" data-dl="sums" href="https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.8/CraftC-Python-0.5.8-Setup-x64.exe" target="_blank" rel="noreferrer">SHA256SUMS.txt</a>
-              <a data-edition="python" data-dl="install" href="https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.8/CraftC-Python-0.5.8-Setup-x64.exe" target="_blank" rel="noreferrer">安装说明</a>
+              <a data-edition="python" data-dl="sums" href="https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.9/CraftC-Python-0.5.9-Setup-x64.exe" target="_blank" rel="noreferrer">SHA256SUMS.txt</a>
+              <a data-edition="python" data-dl="install" href="https://github.com/wjywjy074017/craftc-python/releases/download/v0.5.9/CraftC-Python-0.5.9-Setup-x64.exe" target="_blank" rel="noreferrer">安装说明</a>
               <a href="https://wjywjy074017.github.io/craftc-python/" target="_blank" rel="noreferrer">下载页 <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/wjywjy074017/craftc-python/releases" target="_blank" rel="noreferrer">全部版本 <span aria-hidden="true">↗</span></a>
             </p>
@@ -840,6 +877,7 @@
               <time datetime="2026-12-25">2026-12-25</time>
             </header>
             <ul class="log-list">
+              <li><strong>CraftC Python 0.5.9：</strong>合入手绘版同级的 Python 能力——内置 CPython 补充 <code>turtle</code> / <code>tkinter</code> 与 Tcl/Tk 运行时；Python 全动作 AI 与 turtle / tkinter 提示词；Python 运行时报错（含 PTY 输出）提取并用于“AI 一键修复”；修复三引号文档字符串被静态检查误判。</li>
               <li>首次发布四款专属版：CraftC C、CraftC C++、CraftC Java、CraftC Python，分别锁定单一语言与专属工作台。</li>
               <li>按语言裁剪内置运行时：C / C++ 仅带 MinGW GCC/G++、GDB 与 clangd；Java 仅带 OpenJDK 17、JDT LS 与 JRE 25；Python 仅带 CPython 3.12 与 Pyright。</li>
               <li>四款均保留完整 AI 助手（流式输出、多轮上下文、Diff 预览、快照与原子应用、本地缓存、Token 统计），并按语言定制系统提示词、生成规则与快捷指令。</li>
