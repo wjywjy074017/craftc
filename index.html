@@ -831,7 +831,7 @@
         <header class="section-head" data-reveal>
           <p class="kicker">07 — 更新</p>
           <h2 id="changelog-title">改了什么，<em>都写在这里。</em></h2>
-          <p class="section-lede">原版、手绘版与四款专属版各自维护独立的更新记录；专属版的首个版本基于 CraftC Pro 0.5.8 的全部最新能力。</p>
+          <p class="section-lede">页面上的版本号、安装包文件名、大小、SHA-256、下载链接与这里的更新日志，都会在访问时自动从 GitHub Releases 与各仓库更新清单同步；离线时显示内置的静态内容。</p>
         </header>
 
         <div class="log-grid">
@@ -841,9 +841,9 @@
                 <p class="edition-label">原版 · CHANGELOG</p>
                 <h3>CraftC Pro <span data-live="main.version">0.5.8</span></h3>
               </div>
-              <time datetime="2026-12-24">2026-12-24</time>
+              <time datetime="2026-12-24" data-release-date="main">2026-12-24</time>
             </header>
-            <ul class="log-list">
+            <ul class="log-list" data-release-notes="main">
               <li>修复应用内更新点击“立即安装并重启”后应用直接退出、更新实际未安装的问题：改用非 detached 方式启动 PowerShell 更新助手，并避开会隐藏窗口的启动标记。</li>
               <li>更新安装过程新增可见进度窗口与中文提示，依次显示准备、安装、启动阶段，避免长时间安装被误认为闪退。</li>
               <li>更新安装日志写入 <code>updates\install-update-&lt;版本&gt;.log</code>；安装失败时弹窗提示退出码与日志位置，并尽量重新打开现有版本。</li>
@@ -861,9 +861,9 @@
                 <p class="edition-label">手绘版 · CHANGELOG</p>
                 <h3>CraftC Pro 手绘版 <span data-live="rose.version">0.5.3</span></h3>
               </div>
-              <time datetime="2026-12-24">2026-12-24</time>
+              <time datetime="2026-12-24" data-release-date="rose">2026-12-24</time>
             </header>
-            <ul class="log-list">
+            <ul class="log-list" data-release-notes="rose">
               <li>修复点击“立即安装”后应用退出但更新安装脚本未执行的问题：由启动器拉起独立的 PowerShell 安装助手，确认就绪后才退出应用。</li>
               <li>自动更新安装期间显示可见的“CraftC Pro 手绘版 更新”进度窗口，依次提示准备、安装、启动阶段。</li>
               <li>更新安装日志写入 <code>updates/install-update-&lt;版本&gt;.log</code>；安装失败时弹出提示（含退出码与日志路径）并尽量重新启动当前版本。</li>
@@ -879,11 +879,11 @@
             <header class="log-head">
               <div>
                 <p class="edition-label">四款专属版 · CHANGELOG</p>
-                <h3>CraftC C / C++ / Java / Python <span>0.5.8</span></h3>
+                <h3>CraftC C / C++ / Java / Python <span data-live="dedicated.versions">0.5.8 / 0.5.8 / 0.5.8 / 0.5.10</span></h3>
               </div>
-              <time datetime="2026-12-25">2026-12-25</time>
+              <time datetime="2026-12-25" data-release-date="dedicated">2026-12-25</time>
             </header>
-            <ul class="log-list">
+            <ul class="log-list" data-release-notes="dedicated">
               <li><strong>CraftC Python 0.5.9 / 0.5.10：</strong>合入手绘版同级的 Python 能力——内置 CPython 补充 <code>turtle</code> / <code>tkinter</code> 与 Tcl/Tk 运行时；Python 全动作 AI 与 turtle / tkinter 提示词；Python 运行时报错（含 PTY 输出）提取并用于“AI 一键修复”；修复三引号文档字符串被静态检查误判。0.5.10 新增「小海龟绘图示例 · turtle_demo.py」「小海龟五角星示例 · star_demo.py」一键创建入口、初始工程自带示例，「让 AI 生成 Python 示例」默认生成小海龟绘图脚本；遇到小海龟代码自动打开并保持绘图界面（无需写 <code>turtle.done()</code>）。</li>
               <li>首次发布四款专属版：CraftC C、CraftC C++、CraftC Java、CraftC Python，分别锁定单一语言与专属工作台。</li>
               <li>按语言裁剪内置运行时：C / C++ 仅带 MinGW GCC/G++、GDB 与 clangd；Java 仅带 OpenJDK 17、JDT LS 与 JRE 25；Python 仅带 CPython 3.12 与 Pyright。</li>

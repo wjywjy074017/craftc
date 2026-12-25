@@ -2111,3 +2111,27 @@ body {
   right: 10px;
   bottom: -28px;
 }
+
+/* 自动同步的 Release 更新日志条目 */
+.log-list li.log-heading {
+  padding-left: 0;
+  margin-top: 16px;
+  font-family: var(--serif);
+  font-size: 15.5px;
+}
+
+.log-list li.log-heading:first-child {
+  margin-top: 0;
+}
+
+.log-list li.log-heading::before {
+  display: none;
+}
+
+.log-list li.log-para {
+  padding-left: 0;
+}
+
+.log-list li.log-para::before {
+  display: none;
+}

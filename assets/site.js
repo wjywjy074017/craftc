@@ -289,81 +289,301 @@
   window.addEventListener('hashchange', () => updateScrollSpy())
   updateScrollSpy()
 
-  // 同一 GitHub Pages 源下自动读取六个版本（原版、手绘版、四款专属版）的最新更新清单，
-  // 保持版本号、校验值与下载链接同步。离线或直接打开本地文件时保留页面内置的静态内容。
+  // 自动同步：同时读取各仓库 GitHub Pages 更新清单与 GitHub Releases API（/releases/latest），
+  // 取两者中较新的版本。即使只发布了新的 GitHub Release 而没重新生成清单，页面也会自动更新
+  // 版本号、文件名、大小、SHA-256、镜像与下载链接、更新日志正文与日期、JSON-LD。
+  // 离线或本地 file:// 打开时请求失败，页面保留内置的静态内容。
   const EDITION_ENDPOINTS = {
-    main: 'https://wjywjy074017.github.io/craftc-pro',
-    rose: 'https://wjywjy074017.github.io/craftc-pro-handdrawn',
-    c: 'https://wjywjy074017.github.io/craftc-c',
-    cpp: 'https://wjywjy074017.github.io/craftc-cpp',
-    java: 'https://wjywjy074017.github.io/craftc-java',
-    python: 'https://wjywjy074017.github.io/craftc-python',
+    main: { pages: 'https://wjywjy074017.github.io/craftc-pro', owner: 'wjywjy074017', repo: 'craftc-pro', name: 'CraftC Pro' },
+    rose: { pages: 'https://wjywjy074017.github.io/craftc-pro-handdrawn', owner: 'wjywjy074017', repo: 'craftc-pro-handdrawn', name: 'CraftC Pro 手绘版' },
+    c: { pages: 'https://wjywjy074017.github.io/craftc-c', owner: 'wjywjy074017', repo: 'craftc-c', name: 'CraftC C' },
+    cpp: { pages: 'https://wjywjy074017.github.io/craftc-cpp', owner: 'wjywjy074017', repo: 'craftc-cpp', name: 'CraftC C++' },
+    java: { pages: 'https://wjywjy074017.github.io/craftc-java', owner: 'wjywjy074017', repo: 'craftc-java', name: 'CraftC Java' },
+    python: { pages: 'https://wjywjy074017.github.io/craftc-python', owner: 'wjywjy074017', repo: 'craftc-python', name: 'CraftC Python' },
   }
+  const MIRROR_PREFIXES = ['https://gh-proxy.org/', 'https://ghfile.geekertao.top/', 'https://gh-proxy.com/']
+  const DEDICATED_IDS = ['c', 'cpp', 'java', 'python']
 
   const formatSize = (bytes) => `${(bytes / 1048576).toFixed(1)} MB`
   const isGitHub = (url) => /^https:\/\/github\.com\//i.test(url)
+  const escapeHtml = (value) =>
+    String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+  const formatDate = (value) => {
+    if (!value) return ''
+    const date = new Date(value)
+    if (Number.isNaN(date.getTime())) return ''
+    return date.toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' })
+  }
+  const compareVersions = (left, right) => {
+    const parse = (value) => String(value).replace(/^v/iu, '').split('-')[0].split('.').map((part) => parseInt(part, 10) || 0)
+    const a = parse(left)
+    const b = parse(right)
+    for (let index = 0; index < Math.max(a.length, b.length); index += 1) {
+      const diff = (a[index] || 0) - (b[index] || 0)
+      if (diff !== 0) return diff > 0 ? 1 : -1
+    }
+    return 0
+  }
+  const buildMirrors = (direct) => (direct ? MIRROR_PREFIXES.map((prefix) => `${prefix}${direct}`) : [])
 
-  async function hydrateEdition(edition) {
+  function renderReleaseNotes(markdown) {
+    const lines = String(markdown || '').replace(/\r\n/g, '\n').split('\n')
+    const inline = (text) =>
+      escapeHtml(text)
+        .replace(/`([^`]+)`/gu, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/gu, '<strong>$1</strong>')
+    let html = ''
+    let paragraph = []
+    const flush = () => {
+      if (paragraph.length === 0) return
+      html += `<li class="log-para">${paragraph.map(inline).join('<br>')}</li>`
+      paragraph = []
+    }
+    for (const raw of lines) {
+      const line = raw.trim()
+      if (!line) {
+        flush()
+        continue
+      }
+      const heading = line.match(/^(#{1,4})\s+(.+)$/u)
+      if (heading) {
+        flush()
+        html += `<li class="log-heading"><strong>${inline(heading[2])}</strong></li>`
+        continue
+      }
+      const bullet = line.match(/^[-*]\s+(.+)$/u)
+      if (bullet) {
+        flush()
+        html += `<li>${inline(bullet[1])}</li>`
+        continue
+      }
+      paragraph.push(line)
+    }
+    flush()
+    return html
+  }
+
+  async function fetchManifest(edition) {
     try {
-      const endpoint = EDITION_ENDPOINTS[edition]
-      const response = await fetch(`${endpoint}/updates/latest.json?t=${Date.now()}`, {
-        cache: 'no-store',
-      })
-      if (!response.ok) return
+      const response = await fetch(`${EDITION_ENDPOINTS[edition].pages}/updates/latest.json?t=${Date.now()}`, { cache: 'no-store' })
+      if (!response.ok) return null
       const manifest = await response.json()
       const installer = manifest && manifest.installer
-      if (!installer) return
+      if (!installer) return null
       const version = String(manifest.version || '').replace(/^v/iu, '')
-      if (!version) return
-
-      const setAll = (field, value) => {
-        for (const el of document.querySelectorAll(`[data-live="${edition}.${field}"]`)) {
-          el.textContent = value
-        }
-      }
-      setAll('version', version)
-      if (installer.name) setAll('file', installer.name)
-      const sha = String(installer.sha256 || '').toLowerCase()
-      if (/^[a-f0-9]{64}$/u.test(sha)) setAll('sha', sha)
-      if (Number(installer.size) > 0) setAll('size', formatSize(Number(installer.size)))
-
-      const link = (name) =>
-        document.querySelector(`[data-edition="${edition}"][data-dl="${name}"]`)
+      if (!version) return null
       const urls = Array.isArray(installer.urls) ? installer.urls.filter((u) => typeof u === 'string') : []
       const mirrors = urls.filter((u) => !isGitHub(u))
-      const direct = urls.find(isGitHub)
-      if (direct) link('direct')?.setAttribute('href', direct)
-      const releaseBase = direct ? direct.slice(0, direct.lastIndexOf('/')) : ''
-      if (releaseBase) {
-        link('install')?.setAttribute('href', `${releaseBase}/INSTALL-zh-CN.txt`)
-      }
-      if (typeof manifest.githubUrl === 'string' && isGitHub(manifest.githubUrl)) {
-        link('release')?.setAttribute('href', manifest.githubUrl)
-      }
-      for (let index = 0; index < 3; index += 1) {
-        const el = link(`mirror-${index}`)
-        if (!el) continue
-        if (mirrors[index]) {
-          el.setAttribute('href', mirrors[index])
-        } else if (index === 0 && direct) {
-          el.setAttribute('href', direct)
-        } else if (index > 0) {
-          // 清单里的镜像少于静态页面内置的数量时，隐藏多余线路，避免指向旧版本。
-          el.hidden = true
-        }
-      }
-
+      const direct = urls.find(isGitHub) || urls.find((u) => /^https:\/\//u.test(u)) || ''
       const sums = Array.isArray(manifest.checksums?.urls)
         ? manifest.checksums.urls.filter((u) => typeof u === 'string')
         : []
-      const sumsUrl = sums.find(isGitHub) || sums[0]
-      if (sumsUrl) link('sums')?.setAttribute('href', sumsUrl)
+      return {
+        version,
+        tagName: manifest.tagName || `v${version}`,
+        file: String(installer.name || ''),
+        size: Number(installer.size) || 0,
+        sha: String(installer.sha256 || '').toLowerCase(),
+        urls,
+        mirrors,
+        direct,
+        sumsUrl: sums.find(isGitHub) || sums[0] || '',
+        releaseUrl: typeof manifest.githubUrl === 'string' && isGitHub(manifest.githubUrl) ? manifest.githubUrl : '',
+        notes: typeof manifest.notes === 'string' ? manifest.notes : '',
+        publishedAt: typeof manifest.publishedAt === 'string' ? manifest.publishedAt : '',
+      }
     } catch {
-      // 保留页面内置的版本信息。
+      return null
     }
   }
 
-  for (const edition of Object.keys(EDITION_ENDPOINTS)) {
-    hydrateEdition(edition)
+  async function fetchGitHubRelease(edition) {
+    try {
+      const { owner, repo } = EDITION_ENDPOINTS[edition]
+      const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`, {
+        headers: { Accept: 'application/vnd.github+json' },
+        cache: 'no-store',
+      })
+      if (!response.ok) return null
+      const release = await response.json()
+      if (!release || release.draft || release.prerelease) return null
+      const version = String(release.tag_name || '').replace(/^v/iu, '')
+      if (!version) return null
+      const assets = Array.isArray(release.assets) ? release.assets : []
+      const asset =
+        assets.find((item) => /setup-x64\.exe$/iu.test(item.name || '')) ||
+        assets.find((item) => /setup-.*\.exe$/iu.test(item.name || ''))
+      if (!asset || !asset.browser_download_url) return null
+      const direct = asset.browser_download_url
+      const releaseBase = direct.slice(0, direct.lastIndexOf('/'))
+      const sha = String(asset.digest || '').replace(/^sha256:/iu, '').toLowerCase()
+      const mirrors = buildMirrors(direct)
+      return {
+        version,
+        tagName: release.tag_name || `v${version}`,
+        file: String(asset.name || ''),
+        size: Number(asset.size) || 0,
+        sha,
+        urls: [...mirrors, direct],
+        mirrors,
+        direct,
+        sumsUrl: `${releaseBase}/SHA256SUMS.txt`,
+        releaseUrl: isGitHub(release.html_url || '') ? release.html_url : `https://github.com/${owner}/${repo}/releases/tag/${release.tag_name}`,
+        notes: typeof release.body === 'string' ? release.body : '',
+        publishedAt: typeof release.published_at === 'string' ? release.published_at : '',
+      }
+    } catch {
+      return null
+    }
   }
+
+  function pickNewer(manifest, release) {
+    if (!manifest) return release
+    if (!release) return manifest
+    const cmp = compareVersions(release.version, manifest.version)
+    if (cmp > 0) return { ...release, sha: release.sha || manifest.sha, notes: release.notes || manifest.notes }
+    if (cmp < 0) return manifest
+    return {
+      ...release,
+      ...manifest,
+      file: manifest.file || release.file,
+      size: manifest.size || release.size,
+      sha: manifest.sha || release.sha,
+      urls: manifest.urls.length > 0 ? manifest.urls : release.urls,
+      mirrors: manifest.mirrors.length > 0 ? manifest.mirrors : release.mirrors,
+      direct: manifest.direct || release.direct,
+      sumsUrl: manifest.sumsUrl || release.sumsUrl,
+      releaseUrl: manifest.releaseUrl || release.releaseUrl,
+      notes: manifest.notes || release.notes,
+      publishedAt: manifest.publishedAt || release.publishedAt,
+    }
+  }
+
+  function applyEdition(edition, info) {
+    const setAll = (field, value) => {
+      for (const el of document.querySelectorAll(`[data-live="${edition}.${field}"]`)) {
+        el.textContent = value
+      }
+    }
+    setAll('version', info.version)
+    if (info.file) setAll('file', info.file)
+    if (/^[a-f0-9]{64}$/u.test(info.sha)) setAll('sha', info.sha)
+    if (info.size > 0) setAll('size', formatSize(info.size))
+
+    for (const el of document.querySelectorAll(`[data-release-date="${edition}"]`)) {
+      const text = formatDate(info.publishedAt)
+      if (!text) continue
+      el.textContent = text
+      el.setAttribute('datetime', String(info.publishedAt).slice(0, 10))
+    }
+    const notesTarget = document.querySelector(`[data-release-notes="${edition}"]`)
+    if (notesTarget && info.notes) {
+      const rendered = renderReleaseNotes(info.notes)
+      if (rendered) notesTarget.innerHTML = rendered
+    }
+
+    const link = (name) =>
+      document.querySelector(`[data-edition="${edition}"][data-dl="${name}"]`)
+    const direct = info.direct
+    if (direct) link('direct')?.setAttribute('href', direct)
+    const releaseBase = direct ? direct.slice(0, direct.lastIndexOf('/')) : ''
+    if (releaseBase) {
+      link('install')?.setAttribute('href', `${releaseBase}/INSTALL-zh-CN.txt`)
+    }
+    if (info.releaseUrl && isGitHub(info.releaseUrl)) {
+      link('release')?.setAttribute('href', info.releaseUrl)
+    }
+    for (let index = 0; index < 3; index += 1) {
+      const el = link(`mirror-${index}`)
+      if (!el) continue
+      el.hidden = false
+      if (info.mirrors[index]) {
+        el.setAttribute('href', info.mirrors[index])
+      } else if (index === 0 && direct) {
+        el.setAttribute('href', direct)
+      } else if (index > 0) {
+        // 清单里的镜像少于静态页面内置的数量时，隐藏多余线路，避免指向旧版本。
+        el.hidden = true
+      }
+    }
+    if (info.sumsUrl) link('sums')?.setAttribute('href', info.sumsUrl)
+  }
+
+  function updateAggregate(infos) {
+    const versions = DEDICATED_IDS.map((id) => infos[id]?.version).filter(Boolean)
+    for (const el of document.querySelectorAll('[data-live="dedicated.versions"]')) {
+      if (versions.length > 0) el.textContent = versions.join(' / ')
+    }
+    const dates = DEDICATED_IDS.map((id) => infos[id]?.publishedAt).filter(Boolean).sort()
+    const latest = dates[dates.length - 1]
+    for (const el of document.querySelectorAll('[data-release-date="dedicated"]')) {
+      const text = formatDate(latest)
+      if (!text) continue
+      el.textContent = text
+      el.setAttribute('datetime', String(latest).slice(0, 10))
+    }
+    const notesTarget = document.querySelector('[data-release-notes="dedicated"]')
+    if (notesTarget) {
+      const parts = []
+      for (const id of DEDICATED_IDS) {
+        const info = infos[id]
+        if (!info) continue
+        parts.push(
+          `<li class="log-heading"><strong>${escapeHtml(EDITION_ENDPOINTS[id].name)} ${escapeHtml(info.version)}</strong></li>`,
+        )
+        const rendered = renderReleaseNotes(info.notes)
+        if (rendered) parts.push(rendered)
+      }
+      if (parts.length > 0) notesTarget.innerHTML = parts.join('')
+    }
+  }
+
+  function updateJsonLd(infos) {
+    try {
+      const script = document.querySelector('script[type="application/ld+json"]')
+      if (!script) return
+      const data = JSON.parse(script.textContent)
+      const graph = Array.isArray(data['@graph']) ? data['@graph'] : [data]
+      let changed = false
+      for (const node of graph) {
+        if (!node || node['@type'] !== 'SoftwareApplication') continue
+        for (const edition of Object.keys(EDITION_ENDPOINTS)) {
+          const info = infos[edition]
+          if (!info || node.name !== EDITION_ENDPOINTS[edition].name) continue
+          if (node.softwareVersion !== info.version) changed = true
+          node.softwareVersion = info.version
+          if (info.direct) node.downloadUrl = info.direct
+          node.url = `${EDITION_ENDPOINTS[edition].pages}/`
+          changed = true
+        }
+      }
+      if (changed) script.textContent = JSON.stringify(data)
+    } catch {
+      // 结构化数据更新失败不影响页面展示。
+    }
+  }
+
+  async function hydrateAll() {
+    const infos = {}
+    await Promise.all(
+      Object.keys(EDITION_ENDPOINTS).map(async (edition) => {
+        const [manifest, release] = await Promise.all([
+          fetchManifest(edition),
+          fetchGitHubRelease(edition),
+        ])
+        const info = pickNewer(manifest, release)
+        if (!info) return
+        infos[edition] = info
+        try {
+          applyEdition(edition, info)
+        } catch {
+          // 单个版本同步失败不影响其余版本。
+        }
+      }),
+    )
+    updateAggregate(infos)
+    updateJsonLd(infos)
+  }
+
+  hydrateAll()
 })()
